@@ -31,8 +31,13 @@ import { CanvasRenderer } from 'echarts/renderers'
 import VChart from 'vue-echarts'
 import { conversationApi } from '@/api'
 import type { ConversationQuery, IntentSlice, TrendPoint } from '@/types'
+import { useThemeStore } from '@/stores/theme'
+import { CHART_PALETTES } from '@/theme/palette'
 
 use([LineChart, PieChart, GridComponent, TooltipComponent, LegendComponent, CanvasRenderer])
+
+const themeStore = useThemeStore()
+const palette = computed(() => CHART_PALETTES[themeStore.isDark ? 'dark' : 'light'])
 
 const props = defineProps<{
   projectId?: number
@@ -44,18 +49,6 @@ const loading = ref(false)
 const loaded = ref(false)
 const trend = ref<TrendPoint[]>([])
 const intents = ref<IntentSlice[]>([])
-
-const PIE_COLORS = [
-  '#4f6ef7',
-  '#7c3aed',
-  '#10b981',
-  '#f59e0b',
-  '#ef4444',
-  '#06b6d4',
-  '#ec4899',
-  '#84cc16',
-  '#9ca3af',
-]
 
 async function load() {
   if (!props.projectId) {
@@ -92,12 +85,12 @@ const trendOption = computed(() => ({
     type: 'category',
     data: trend.value.map((p) => p.date),
     boundaryGap: false,
-    axisLabel: { color: '#5a6072' },
+    axisLabel: { color: palette.value.axisLabel },
   },
   yAxis: {
     type: 'value',
     minInterval: 1,
-    splitLine: { lineStyle: { color: '#f0f2f7' } },
+    splitLine: { lineStyle: { color: palette.value.splitLine } },
   },
   series: [
     {
@@ -105,7 +98,7 @@ const trendOption = computed(() => ({
       smooth: true,
       symbolSize: 6,
       data: trend.value.map((p) => p.count),
-      itemStyle: { color: '#4f6ef7' },
+      itemStyle: { color: palette.value.primary },
       lineStyle: { width: 2 },
       areaStyle: {
         color: {
@@ -115,8 +108,8 @@ const trendOption = computed(() => ({
           x2: 0,
           y2: 1,
           colorStops: [
-            { offset: 0, color: 'rgba(79,110,247,0.25)' },
-            { offset: 1, color: 'rgba(79,110,247,0.02)' },
+            { offset: 0, color: palette.value.areaTop },
+            { offset: 1, color: palette.value.areaBottom },
           ],
         },
       },
@@ -126,19 +119,19 @@ const trendOption = computed(() => ({
 
 const intentOption = computed(() => ({
   tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
-  legend: { type: 'scroll', bottom: 0, textStyle: { color: '#5a6072' } },
+  legend: { type: 'scroll', bottom: 0, textStyle: { color: palette.value.axisLabel } },
   series: [
     {
       type: 'pie',
       radius: ['42%', '68%'],
       center: ['50%', '46%'],
       avoidLabelOverlap: true,
-      itemStyle: { borderColor: '#fff', borderWidth: 2 },
+      itemStyle: { borderColor: palette.value.cardBg, borderWidth: 2 },
       label: { show: false },
       data: intents.value.map((it, i) => ({
         name: it.name,
         value: it.count,
-        itemStyle: { color: PIE_COLORS[i % PIE_COLORS.length] },
+        itemStyle: { color: palette.value.pieColors[i % palette.value.pieColors.length] },
       })),
     },
   ],
@@ -179,13 +172,13 @@ defineExpose({ reload: load })
 }
 .chart-title {
   font-weight: 600;
-  color: #5a6072;
+  color: var(--ah-text-secondary);
   margin-bottom: 8px;
 }
 .hint {
   font-weight: 400;
   font-size: 12px;
-  color: #9aa0ad;
+  color: var(--ah-text-muted);
 }
 .chart {
   height: 260px;

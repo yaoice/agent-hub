@@ -4,6 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>智能体运营中心</title>
+    <script>
+      // 应用挂载前同步预置主题，避免首屏闪烁；与 stores/theme.ts 共用 theme_mode
+      try {
+        var mode = localStorage.getItem('theme_mode')
+        var dark =
+          mode === 'dark' ||
+          (mode !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+      } catch (e) {
+        // 存储或 matchMedia 不可用时回退浅色
+      }
+    </script>
   </head>
   <body>
     <div id="app"></div>

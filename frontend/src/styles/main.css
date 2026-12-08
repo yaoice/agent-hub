@@ -1,6 +1,29 @@
 :root {
   --ah-bg: #f4f6fb;
   --ah-primary: #4f6ef7;
+  --ah-text: #1f2329;
+  --ah-text-secondary: #5a6072;
+  --ah-text-muted: #8a909d;
+  --ah-card-bg: #fff;
+  --ah-sidebar-bg: #1f2940;
+  --ah-border: #eef0f5;
+  --ah-soft-bg: #f2f5ff;
+  --ah-subtle-bg: #f6f7f9;
+  --ah-shadow: rgba(31, 41, 64, 0.05);
+}
+
+html[data-theme='dark'] {
+  --ah-bg: #121722;
+  --ah-primary: #7c93ff;
+  --ah-text: #e6e8ef;
+  --ah-text-secondary: #a6adbf;
+  --ah-text-muted: #7d8599;
+  --ah-card-bg: #1e2534;
+  --ah-sidebar-bg: #151b2b;
+  --ah-border: #2b3346;
+  --ah-soft-bg: #232c42;
+  --ah-subtle-bg: #1a2130;
+  --ah-shadow: rgba(0, 0, 0, 0.35);
 }
 
 * {
@@ -15,7 +38,7 @@ body,
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
     sans-serif;
   background: var(--ah-bg);
-  color: #1f2329;
+  color: var(--ah-text);
 }
 
 a {
