@@ -331,7 +331,7 @@ onMounted(loadList)
 }
 .desc {
   margin: 0;
-  color: #8a909d;
+  color: var(--ah-text-muted);
   font-size: 13px;
 }
 .member-title {

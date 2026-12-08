@@ -441,11 +441,11 @@ onMounted(async () => {
 }
 .desc {
   margin: 0;
-  color: #8a909d;
+  color: var(--ah-text-muted);
   font-size: 13px;
 }
 .muted {
-  color: #8a909d;
+  color: var(--ah-text-muted);
 }
 .member-add {
   display: flex;
@@ -457,7 +457,7 @@ onMounted(async () => {
 }
 .sync-tip {
   margin: 0 0 12px;
-  color: #5a6072;
+  color: var(--ah-text-secondary);
 }
 .sync-group {
   display: flex;
@@ -470,7 +470,7 @@ onMounted(async () => {
 }
 .sync-desc {
   margin-left: 8px;
-  color: #9aa0ad;
+  color: var(--ah-text-muted);
   font-size: 12px;
 }
 </style>

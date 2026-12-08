@@ -54,6 +54,20 @@
           <span class="page-title">{{ pageTitle }}</span>
         </div>
         <div class="header-right">
+          <a-dropdown>
+            <span class="theme-chip" :title="`主题模式：${modeLabel}`">
+              <BgColorsOutlined />
+              {{ modeLabel }}
+              <DownOutlined />
+            </span>
+            <template #overlay>
+              <a-menu :selected-keys="[themeStore.mode]" @click="onThemeCommand">
+                <a-menu-item key="auto">自动</a-menu-item>
+                <a-menu-item key="light">浅色</a-menu-item>
+                <a-menu-item key="dark">深色</a-menu-item>
+              </a-menu>
+            </template>
+          </a-dropdown>
           <a-tag :color="auth.isAdmin ? 'red' : 'blue'">
             {{ auth.isAdmin ? '管理员' : '普通用户' }}
           </a-tag>
@@ -84,6 +98,7 @@ import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
   ApiOutlined,
+  BgColorsOutlined,
   DashboardOutlined,
   DownOutlined,
   FundOutlined,
@@ -96,15 +111,23 @@ import {
   UserOutlined,
 } from '@ant-design/icons-vue'
 import { useAuthStore } from '@/stores/auth'
+import { useThemeStore } from '@/stores/theme'
+import type { ThemeMode } from '@/stores/theme'
 
 const collapsed = ref(false)
 const openKeys = ref<string[]>(['admin'])
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+const themeStore = useThemeStore()
 
 const activeMenu = computed(() => route.path)
 const pageTitle = computed(() => (route.meta.title as string) || '运营看板')
+const modeLabel = computed(() => ({ auto: '自动', light: '浅色', dark: '深色' })[themeStore.mode])
+
+function onThemeCommand({ key }: { key: string }) {
+  themeStore.setMode(key as ThemeMode)
+}
 
 function onMenuClick({ key }: { key: string }) {
   if (key !== route.path) router.push(key)
@@ -123,7 +146,7 @@ function onCommand({ key }: { key: string }) {
   height: 100vh;
 }
 .aside {
-  background: #1f2940;
+  background: var(--ah-sidebar-bg);
   overflow: hidden;
 }
 .brand {
@@ -149,9 +172,9 @@ function onCommand({ key }: { key: string }) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #fff;
+  background: var(--ah-card-bg);
   padding: 0 20px;
-  border-bottom: 1px solid #eef0f5;
+  border-bottom: 1px solid var(--ah-border);
 }
 .header-left {
   display: flex;
@@ -161,7 +184,7 @@ function onCommand({ key }: { key: string }) {
 .collapse-btn {
   cursor: pointer;
   font-size: 20px;
-  color: #5a6072;
+  color: var(--ah-text-secondary);
 }
 .page-title {
   font-size: 16px;
@@ -172,13 +195,19 @@ function onCommand({ key }: { key: string }) {
   align-items: center;
   gap: 16px;
 }
+.theme-chip,
 .user-chip {
   display: flex;
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  color: #1f2329;
   outline: none;
+}
+.theme-chip {
+  color: var(--ah-text-secondary);
+}
+.user-chip {
+  color: var(--ah-text);
 }
 .main {
   padding: 20px;

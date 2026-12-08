@@ -89,12 +89,12 @@ onMounted(loadList)
 }
 .desc {
   margin: 0;
-  color: #8a909d;
+  color: var(--ah-text-muted);
   font-size: 13px;
 }
 .provider-card {
   border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(31, 41, 64, 0.05);
+  box-shadow: 0 2px 10px var(--ah-shadow);
   height: 100%;
 }
 .provider-card.disabled {
@@ -113,11 +113,11 @@ onMounted(loadList)
   font-weight: 600;
 }
 .card-icon {
-  color: #4f6ef7;
+  color: var(--ah-primary);
 }
 .card-desc {
   margin: 12px 0 16px;
-  color: #8a909d;
+  color: var(--ah-text-muted);
   font-size: 13px;
   min-height: 38px;
 }
@@ -128,7 +128,7 @@ onMounted(loadList)
 }
 .type-key {
   font-family: monospace;
-  color: #9aa0ad;
+  color: var(--ah-text-muted);
   font-size: 12px;
 }
 </style>

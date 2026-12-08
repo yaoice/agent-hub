@@ -94,7 +94,7 @@ async function onSubmit() {
   max-width: 100%;
   min-height: 460px;
   display: flex;
-  background: #fff;
+  background: var(--ah-card-bg);
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
@@ -131,7 +131,7 @@ async function onSubmit() {
   font-size: 24px;
 }
 .sub {
-  color: #9aa0ad;
+  color: var(--ah-text-muted);
   margin: 6px 0 28px;
 }
 .submit {

@@ -100,11 +100,11 @@
                 <a-badge
                   :count="record.app_count"
                   :overflow-count="999"
-                  :number-style="{ backgroundColor: '#4f6ef7' }"
+                  :number-style="{ backgroundColor: palette.primary }"
                 />
               </template>
               <template v-else-if="column.key === 'running'">
-                <span style="color: #52c41a">{{ record.running }}</span>
+                <span :style="{ color: palette.success }">{{ record.running }}</span>
               </template>
               <template v-else-if="column.key === 'offline'">
                 <span class="muted">{{ record.offline }}</span>
@@ -146,11 +146,17 @@ import { dashboardApi } from '@/api'
 import type { AppEntry, DashboardResponse, ProjectBrief } from '@/types'
 import TokenBarChart from '@/components/TokenBarChart.vue'
 import { useAuthStore } from '@/stores/auth'
+import { useThemeStore } from '@/stores/theme'
 import { useProjectStore } from '@/stores/project'
+import { CHART_PALETTES } from '@/theme/palette'
 
 const auth = useAuthStore()
+const themeStore = useThemeStore()
 const projectStore = useProjectStore()
 const router = useRouter()
+
+// 图表与 JS 计算色值随主题切换（DOM 样式走 CSS 变量）
+const palette = computed(() => CHART_PALETTES[themeStore.isDark ? 'dark' : 'light'])
 
 const loading = ref(false)
 const projects = ref<ProjectBrief[]>([])
@@ -179,20 +185,19 @@ const columns = [
 const stats = computed(() => {
   const o = resp.value?.data.overview
   if (!o) return []
+  const a = palette.value.accents
   return [
-    { label: '空间总数', value: o.total_spaces, color: '#4f6ef7', icon: ApartmentOutlined },
-    { label: '有效空间', value: o.active_spaces, color: '#10b981', icon: FolderOpenOutlined },
-    { label: '空壳空间', value: o.empty_spaces, color: '#9ca3af', icon: MinusCircleOutlined },
-    { label: '应用总数', value: o.total_apps, color: '#7c3aed', icon: AppstoreOutlined },
-    { label: '运行中', value: o.running, color: '#22c55e', icon: CheckCircleOutlined },
-    { label: '未上线', value: o.offline, color: '#f59e0b', icon: BarChartOutlined },
+    { label: '空间总数', value: o.total_spaces, color: a[0], icon: ApartmentOutlined },
+    { label: '有效空间', value: o.active_spaces, color: a[1], icon: FolderOpenOutlined },
+    { label: '空壳空间', value: o.empty_spaces, color: a[2], icon: MinusCircleOutlined },
+    { label: '应用总数', value: o.total_apps, color: a[3], icon: AppstoreOutlined },
+    { label: '运行中', value: o.running, color: a[4], icon: CheckCircleOutlined },
+    { label: '未上线', value: o.offline, color: a[5], icon: BarChartOutlined },
   ]
 })
 
 const currentTokens = computed(() => resp.value?.data.token_top[tokenDim.value] || [])
-const tokenColor = computed(
-  () => ({ space: '#4f6ef7', app: '#7c3aed', model: '#10b981' })[tokenDim.value],
-)
+const tokenColor = computed(() => palette.value.tokenColors[tokenDim.value])
 
 const filteredSpaces = computed(() => {
   const list = resp.value?.data.spaces || []
@@ -317,15 +322,15 @@ onMounted(async () => {
   flex-wrap: wrap;
 }
 .label {
-  color: #5a6072;
+  color: var(--ah-text-secondary);
   font-weight: 600;
 }
 .updated {
-  color: #9aa0ad;
+  color: var(--ah-text-muted);
   font-size: 13px;
 }
 .muted {
-  color: #8a909d;
+  color: var(--ah-text-muted);
 }
 .stat-grid {
   display: grid;
@@ -337,10 +342,10 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: #fff;
+  background: var(--ah-card-bg);
   border-radius: 12px;
   padding: 18px 20px;
-  box-shadow: 0 2px 10px rgba(31, 41, 64, 0.05);
+  box-shadow: 0 2px 10px var(--ah-shadow);
   border-left: 4px solid var(--accent);
 }
 .stat-icon {
@@ -351,7 +356,7 @@ onMounted(async () => {
   align-items: center;
   justify-content: center;
   color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 14%, #fff);
+  background: color-mix(in srgb, var(--accent) 14%, var(--ah-card-bg));
 }
 .stat-value {
   font-size: 26px;
@@ -359,7 +364,7 @@ onMounted(async () => {
   line-height: 1.1;
 }
 .stat-label {
-  color: #8a909d;
+  color: var(--ah-text-muted);
   font-size: 13px;
   margin-top: 4px;
 }
